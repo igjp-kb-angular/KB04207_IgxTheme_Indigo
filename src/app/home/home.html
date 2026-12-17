@@ -1,0 +1,38 @@
+<div style="max-width: 600px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+  <section>
+    <p>ダイアログ</p>
+    <button igxButton="contained" (click)="dialog.open()">Show Dialog</button>
+    <igx-dialog
+      #dialog
+      title="Confirmation"
+      leftButtonLabel="Cancel"
+      rightButtonLabel="OK"
+      message="Are you sure you want to delete the Microsoft_Annual_Report_2015.pdf?"
+      (leftButtonSelect)="dialog.close()"
+      (rightButtonSelect)="dialog.close()"
+    ></igx-dialog>
+  </section>
+
+  <section>
+    <p>フォーム (Select と InputGroup)</p>
+    <form style="display: flex; flex-direction: column; gap: 24px">
+      <igx-select name="movie" [ngModel]="movie()" (ngModelChange)="movie.set($event)">
+        <label igxLabel>Movie</label>
+        @for (item of movies; track item) {
+          <igx-select-item [value]="item">{{ item }}</igx-select-item>
+        }
+      </igx-select>
+      <igx-input-group>
+        <label igxLabel for="fullName">Full Name</label>
+        <input igxInput id="fullName" name="fullName" type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+        <igx-suffix><igx-icon>person</igx-icon></igx-suffix>
+      </igx-input-group>
+      <igx-input-group>
+        <label igxLabel for="email">Email address</label>
+        <input igxInput id="email" name="email" type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+        <igx-suffix><igx-icon>email</igx-icon></igx-suffix>
+      </igx-input-group>
+      <div><button igxButton="contained" type="button">Book</button></div>
+    </form>
+  </section>
+</div>
